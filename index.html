@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Intro</title>
+</head>
+
+<body style="
+background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+background-size: cover;
+background-repeat: no-repeat;
+color: black;
+font-family: Arial;
+text-align: center;
+padding-top: 200px;
+overflow: hidden;
+">
+
+    <button onclick="showIntro()" 
+    style="
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    ">
+        Click Here
+    </button>
+
+    <div id="intro" style="display: none; margin-top: 30px;">
+
+        <h1>Welcome to My Website 🌸</h1>
+
+        <p>Name: Diksha</p>
+
+        <p>Learning: HTML and CSS</p>
+
+        <p>Goal: Become a Web Developer</p>
+
+        <p>Favorite Thing: Creating Websites</p>
+
+    </div>
+
+    <div id="flowers"></div>
+
+    <script>
+        function showIntro() {
+
+            document.getElementById("intro").style.display = "block";
+
+            for (let i = 0; i < 25; i++) {
+
+                let flower = document.createElement("div");
+
+                flower.innerHTML = "🌸";
+
+                flower.style.position = "absolute";
+                flower.style.left = Math.random() * 100 + "vw";
+                flower.style.top = "-50px";
+                flower.style.fontSize = "30px";
+
+                flower.style.animation = "fall 4s linear forwards";
+
+                document.body.appendChild(flower);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fall {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+
+</body>
+
+</html>
